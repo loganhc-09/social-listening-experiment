@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Social Listening Experiment: AI and the Hiring Crisis</title>
+    <title>AI Broke Hiring: What 604 Comments Reveal</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * {
@@ -19,67 +19,169 @@
             line-height: 1.7;
         }
 
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .hero-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 20px;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 400;
+            letter-spacing: -1px;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #ff6b6b;
+        }
+
+        .hero-stat {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat-item {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 3.5rem;
+            font-weight: 200;
+            font-family: 'Helvetica Neue', sans-serif;
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888;
+            margin-top: 8px;
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+
+        .hero-insight {
+            background: rgba(255,255,255,0.08);
+            border-radius: 8px;
+            padding: 25px 35px;
+            margin: 40px auto 0;
+            max-width: 600px;
+            border-left: 3px solid #ff6b6b;
+        }
+
+        .hero-insight p {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #ccc;
+            margin: 0;
+        }
+
+        .hero-insight .insight-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #666;
+            margin-bottom: 10px;
+            font-family: 'Helvetica Neue', sans-serif;
+            font-style: normal;
+        }
+
+        /* Source Attribution */
+        .source-bar {
+            background: #f0f0f0;
+            padding: 20px 40px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .source-bar-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .source-item {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .source-item a {
+            color: #1a1a1a;
+            text-decoration: none;
+            border-bottom: 1px solid #888;
+        }
+
+        .source-item a:hover {
+            border-bottom-color: #1a1a1a;
+        }
+
+        .source-item strong {
+            font-weight: 600;
+        }
+
         .container {
             max-width: 900px;
             margin: 0 auto;
-            padding: 60px 40px;
-        }
-
-        .header {
-            border-bottom: 2px solid #1a1a1a;
-            padding-bottom: 30px;
-            margin-bottom: 40px;
-        }
-
-        .header h1 {
-            font-size: 2.2rem;
-            font-weight: 400;
-            letter-spacing: -0.5px;
-            margin-bottom: 12px;
-        }
-
-        .header .subtitle {
-            font-size: 1.1rem;
-            color: #666;
-            font-style: italic;
-        }
-
-        .header .meta {
-            margin-top: 15px;
-            font-size: 0.9rem;
-            color: #888;
+            padding: 50px 40px;
         }
 
         .abstract {
-            background: #f5f5f5;
-            padding: 25px 30px;
-            margin-bottom: 40px;
-            border-left: 3px solid #1a1a1a;
+            background: #fff;
+            padding: 30px 35px;
+            margin-bottom: 50px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
         }
 
         .abstract h2 {
             font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
             font-weight: 600;
+            color: #888;
         }
 
         .abstract p {
-            font-size: 0.95rem;
+            font-size: 1rem;
             color: #444;
         }
 
         .section {
-            margin-bottom: 45px;
+            margin-bottom: 50px;
         }
 
         .section h2 {
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             font-weight: 400;
-            margin-bottom: 20px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #ddd;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1a1a1a;
         }
 
         .section h3 {
@@ -95,33 +197,46 @@
             margin-bottom: 15px;
         }
 
-        .stats-grid {
+        /* Visual Stats Grid */
+        .visual-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin: 30px 0;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin: 35px 0;
         }
 
-        .stat-box {
-            text-align: center;
-            padding: 20px;
+        .visual-card {
             background: #fff;
             border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 30px;
+            text-align: center;
         }
 
-        .stat-box .number {
-            font-size: 2rem;
-            font-weight: 300;
-            color: #1a1a1a;
+        .visual-card.highlight {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+            color: #fff;
+            border: none;
+        }
+
+        .visual-card.highlight .visual-label {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .visual-number {
+            font-size: 3rem;
+            font-weight: 200;
             font-family: 'Helvetica Neue', sans-serif;
+            line-height: 1.2;
         }
 
-        .stat-box .label {
-            font-size: 0.75rem;
+        .visual-label {
+            font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: #888;
-            margin-top: 5px;
+            margin-top: 8px;
+            font-family: 'Helvetica Neue', sans-serif;
         }
 
         .two-column {
@@ -134,17 +249,18 @@
 
         .chart-container {
             position: relative;
-            height: 250px;
+            height: 280px;
             background: #fff;
             border: 1px solid #e0e0e0;
-            padding: 20px;
+            padding: 25px;
             display: flex;
             flex-direction: column;
+            border-radius: 4px;
         }
 
         .chart-container canvas {
             flex: 1;
-            max-height: 180px;
+            max-height: 200px;
         }
 
         .chart-title {
@@ -164,68 +280,109 @@
 
         table th {
             text-align: left;
-            padding: 10px 12px;
-            background: #f5f5f5;
-            border: 1px solid #e0e0e0;
-            font-weight: 600;
+            padding: 12px 14px;
+            background: #1a1a1a;
+            color: #fff;
+            font-weight: 500;
             font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
         table td {
-            padding: 10px 12px;
+            padding: 12px 14px;
             border: 1px solid #e0e0e0;
             vertical-align: top;
             line-height: 1.4;
         }
 
         table tr:nth-child(even) {
-            background: #fafafa;
+            background: #f9f9f9;
         }
 
         .two-column table {
             margin: 0;
         }
 
+        /* Hero Chart Section - the screenshot */
+        .hero-chart {
+            background: #fff;
+            border: 2px solid #1a1a1a;
+            padding: 40px 50px;
+            margin-bottom: 50px;
+            border-radius: 4px;
+        }
+
+        .hero-chart h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .hero-chart > p {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 35px;
+        }
+
+        .theme-bars {
+            margin: 0;
+        }
+
         .bar-row {
             display: flex;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 20px;
         }
 
         .bar-label {
-            width: 180px;
-            font-size: 0.85rem;
-            color: #444;
+            width: 200px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1a1a1a;
         }
 
         .bar-container {
             flex: 1;
-            height: 20px;
-            background: #eee;
-            margin-right: 15px;
+            height: 32px;
+            background: #f0f0f0;
+            margin-right: 20px;
+            border-radius: 3px;
+            overflow: hidden;
         }
 
         .bar-fill {
             height: 100%;
-            background: #1a1a1a;
+            background: linear-gradient(90deg, #1a1a1a 0%, #333 100%);
+            border-radius: 3px;
+        }
+
+        .bar-row:first-child .bar-fill {
+            background: linear-gradient(90deg, #ff6b6b 0%, #ee5a5a 100%);
+        }
+
+        .bar-row:first-child .bar-value {
+            color: #ff6b6b;
         }
 
         .bar-value {
-            font-size: 0.85rem;
+            font-size: 1.1rem;
             font-family: 'Helvetica Neue', sans-serif;
-            color: #666;
-            min-width: 40px;
+            font-weight: 700;
+            color: #1a1a1a;
+            min-width: 50px;
         }
 
         blockquote {
             margin: 20px 0;
-            padding: 15px 25px;
+            padding: 20px 30px;
             background: #fff;
-            border-left: 3px solid #ccc;
+            border-left: 4px solid #ff6b6b;
             font-style: italic;
-            color: #444;
+            color: #333;
+            font-size: 1rem;
+            border-radius: 0 4px 4px 0;
         }
 
         blockquote cite {
@@ -245,14 +402,14 @@
 
         .findings-list {
             list-style: none;
-            margin: 20px 0;
+            margin: 25px 0;
         }
 
         .findings-list li {
-            padding: 12px 0;
+            padding: 15px 0;
             border-bottom: 1px solid #eee;
             display: flex;
-            gap: 15px;
+            gap: 20px;
         }
 
         .findings-list li:last-child {
@@ -261,9 +418,10 @@
 
         .finding-number {
             font-family: 'Helvetica Neue', sans-serif;
-            font-weight: 600;
-            color: #888;
-            min-width: 25px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #ff6b6b;
+            min-width: 35px;
         }
 
         .methodology-steps {
@@ -273,7 +431,7 @@
         }
 
         .methodology-steps li {
-            padding: 15px 0 15px 45px;
+            padding: 18px 0 18px 55px;
             position: relative;
             border-bottom: 1px solid #eee;
         }
@@ -283,16 +441,17 @@
             content: counter(step);
             position: absolute;
             left: 0;
-            top: 15px;
-            width: 28px;
-            height: 28px;
-            border: 1px solid #1a1a1a;
+            top: 18px;
+            width: 32px;
+            height: 32px;
+            border: 2px solid #1a1a1a;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-family: 'Helvetica Neue', sans-serif;
+            font-weight: 600;
         }
 
         .methodology-steps li strong {
@@ -312,6 +471,7 @@
             padding: 20px 25px;
             margin: 25px 0;
             font-size: 0.9rem;
+            border-radius: 4px;
         }
 
         .note-box strong {
@@ -330,7 +490,8 @@
         .demo-card {
             background: #fff;
             border: 1px solid #e0e0e0;
-            padding: 20px;
+            padding: 25px;
+            border-radius: 4px;
         }
 
         .demo-card h4 {
@@ -340,7 +501,7 @@
             color: #666;
             margin-bottom: 15px;
             padding-bottom: 10px;
-            border-bottom: 1px solid #eee;
+            border-bottom: 2px solid #1a1a1a;
         }
 
         .demo-card ul {
@@ -366,17 +527,37 @@
 
         .footer {
             margin-top: 60px;
-            padding-top: 25px;
-            border-top: 1px solid #ddd;
-            font-size: 0.85rem;
+            padding: 40px;
+            background: #1a1a1a;
             color: #888;
             text-align: center;
         }
 
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            border-bottom: 1px solid #555;
+        }
+
+        .footer a:hover {
+            color: #fff;
+            border-bottom-color: #fff;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+
         @media (max-width: 768px) {
+            .hero { padding: 50px 20px; }
+            .hero h1 { font-size: 2rem; }
+            .hero-stat { gap: 30px; }
+            .hero-stat-number { font-size: 2.5rem; }
             .container { padding: 30px 20px; }
-            .header h1 { font-size: 1.6rem; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .source-bar { padding: 15px 20px; }
+            .source-bar-inner { flex-direction: column; align-items: flex-start; }
+            .visual-grid { grid-template-columns: 1fr; }
             .two-column { grid-template-columns: 1fr; }
             .quote-grid { grid-template-columns: 1fr; }
             .demographic-grid { grid-template-columns: 1fr; }
@@ -384,84 +565,110 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <h1>A Social Listening Experiment</h1>
-            <p class="subtitle">What 604 TikTok comments reveal about public sentiment toward AI in hiring</p>
-            <p class="meta">@loganinthefuture | Data collected January 12, 2026</p>
-        </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-label">Social Listening Experiment</span>
+            <h1>AI Broke Hiring.<br><span>Here's What People Are Saying.</span></h1>
 
+            <div class="hero-stat">
+                <div class="hero-stat-item">
+                    <div class="hero-stat-number">604</div>
+                    <div class="hero-stat-label">Comments Analyzed</div>
+                </div>
+                <div class="hero-stat-item">
+                    <div class="hero-stat-number">45%</div>
+                    <div class="hero-stat-label">Expressed Frustration</div>
+                </div>
+                <div class="hero-stat-item">
+                    <div class="hero-stat-number">500+</div>
+                    <div class="hero-stat-label">Avg. Apps Mentioned</div>
+                </div>
+            </div>
+
+            <div class="hero-insight">
+                <div class="insight-label">The Core Problem</div>
+                <p>"Someone who uses AI now looks just as hireable as someone who doesn't. The signal employers relied on is gone."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Source Attribution Bar -->
+    <div class="source-bar">
+        <div class="source-bar-inner">
+            <div class="source-item">
+                <strong>Research:</strong> "Making Talk Cheap: Generative AI and Labor Market Signaling" by Anaïs Galdin (Dartmouth Tuck) & Jesse Silbert (Princeton) &mdash; <a href="https://jesse-silbert.github.io/website/silbert_jmp.pdf" target="_blank">Read Paper</a>
+            </div>
+            <div class="source-item">
+                <strong>Source Video:</strong> <a href="https://www.tiktok.com/@loganinthefuture/video/7579827999948737823" target="_blank">@loganinthefuture on TikTok</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
         <div class="abstract">
-            <h2>Abstract</h2>
-            <p>This analysis examines 604 comments from a viral TikTok video discussing research on AI's impact on hiring practices. Through qualitative coding, we identified dominant themes, sentiment patterns, and recurring concerns. The findings reveal widespread frustration with automated hiring systems, a sense of validation among job seekers, and significant distrust of current recruitment practices. The analysis surfaces voices often absent from formal discourse on employment technology.</p>
+            <h2>What This Is</h2>
+            <p>A viral TikTok video explained how AI has fundamentally broken the hiring process. This analysis examines 604 comments from that video to surface the voices often absent from formal discourse on employment technology: frustrated job seekers, cynical recruiters, and everyone caught in the middle of a system that no longer works.</p>
         </div>
 
         <section class="section">
-            <h2>1. Overview</h2>
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="number">604</div>
-                    <div class="label">Total Comments</div>
+            <h2>The Emotional Landscape</h2>
+            <p>The overwhelming sentiment? Frustration and validation. People aren't just complaining—they're relieved to finally have data confirming what they've been experiencing.</p>
+
+            <div class="visual-grid">
+                <div class="visual-card highlight">
+                    <div class="visual-number">45%</div>
+                    <div class="visual-label">Frustrated / Angry</div>
                 </div>
-                <div class="stat-box">
-                    <div class="number">45%</div>
-                    <div class="label">Frustrated</div>
+                <div class="visual-card">
+                    <div class="visual-number">30%</div>
+                    <div class="visual-label">Validated / Relieved</div>
                 </div>
-                <div class="stat-box">
-                    <div class="number">30%</div>
-                    <div class="label">Validated</div>
+                <div class="visual-card">
+                    <div class="visual-number">15%</div>
+                    <div class="visual-label">Cynical / Resigned</div>
                 </div>
-                <div class="stat-box">
-                    <div class="number">500+</div>
-                    <div class="label">Avg. Apps Cited</div>
+                <div class="visual-card">
+                    <div class="visual-number">10%</div>
+                    <div class="visual-label">Hopeful</div>
                 </div>
             </div>
-        </section>
-
-        <section class="section">
-            <h2>2. Sentiment Distribution</h2>
-            <p>Comments were categorized into four primary sentiment categories based on emotional tone and expressed attitudes toward the subject matter.</p>
 
             <div class="two-column">
                 <div class="chart-container">
-                    <div class="chart-title">Fig. 1: Sentiment Breakdown</div>
+                    <div class="chart-title">Sentiment Distribution</div>
                     <canvas id="sentimentChart"></canvas>
                 </div>
                 <table>
                     <tr>
                         <th>Category</th>
-                        <th>%</th>
-                        <th>Characteristics</th>
+                        <th>What It Sounds Like</th>
                     </tr>
                     <tr>
-                        <td>Frustrated / Angry</td>
-                        <td>45%</td>
-                        <td>Direct criticism of systems, personal grievances</td>
+                        <td><strong>Frustrated / Angry</strong></td>
+                        <td>Direct criticism, personal grievances, system failures</td>
                     </tr>
                     <tr>
-                        <td>Validated / Relieved</td>
-                        <td>30%</td>
-                        <td>"Finally someone said it" responses</td>
+                        <td><strong>Validated / Relieved</strong></td>
+                        <td>"Finally someone said it" — externalized blame for struggles</td>
                     </tr>
                     <tr>
-                        <td>Cynical / Resigned</td>
-                        <td>15%</td>
-                        <td>Gallows humor, fatalistic acceptance</td>
+                        <td><strong>Cynical / Resigned</strong></td>
+                        <td>Gallows humor, fatalistic acceptance, "it's all broken"</td>
                     </tr>
                     <tr>
-                        <td>Hopeful</td>
-                        <td>10%</td>
-                        <td>Seeking solutions, constructive suggestions</td>
+                        <td><strong>Hopeful</strong></td>
+                        <td>Seeking solutions, constructive suggestions, optimism</td>
                     </tr>
                 </table>
             </div>
         </section>
 
-        <section class="section">
-            <h2>3. Thematic Analysis</h2>
-            <p>Five dominant themes emerged from the comment data, reflecting consistent concerns across the audience.</p>
+        <section class="section hero-chart">
+            <h2>What People Are Actually Talking About</h2>
+            <p>Five dominant themes emerged from the comment data. The most prevalent: raw, personal stories of job search trauma.</p>
 
-            <div style="margin: 30px 0;">
+            <div class="theme-bars">
                 <div class="bar-row">
                     <span class="bar-label">Job Search Trauma</span>
                     <div class="bar-container"><div class="bar-fill" style="width: 35%;"></div></div>
@@ -489,59 +696,25 @@
                 </div>
             </div>
 
-            <h3>3.1 Personal Job Search Trauma</h3>
-            <p>The most prevalent theme involved personal narratives of extended, unsuccessful job searches. Commenters frequently cited specific metrics: hundreds of applications, months or years of searching, and minimal human contact throughout the process.</p>
+            <h3>Job Search Trauma (35%)</h3>
+            <p>Personal narratives of extended, unsuccessful job searches. Commenters frequently cited specific metrics: hundreds of applications, months or years of searching, minimal human contact throughout the process.</p>
 
-            <h3>3.2 AI vs. AI Hypocrisy</h3>
-            <p>Commenters identified a perceived double standard: companies deploying AI to screen candidates while criticizing applicants for using AI to prepare materials. This was frequently described as an "arms race" with no clear winner.</p>
+            <h3>AI vs. AI Hypocrisy (25%)</h3>
+            <p>The perceived double standard: companies deploying AI to screen candidates while criticizing applicants for using AI to prepare materials. Frequently described as an "arms race" with no winner.</p>
 
-            <h3>3.3 Death of "Signal" in Hiring</h3>
-            <p>Multiple comments addressed the research finding that AI has eliminated the traditional signals (effort, customization) that differentiated candidates, leading to a homogenization of applications.</p>
+            <h3>Death of "Signal" (18%)</h3>
+            <p>Direct engagement with the research finding: AI has eliminated the traditional signals (effort, customization) that differentiated candidates. Everything looks the same now.</p>
 
-            <h3>3.4 Gaming the System</h3>
-            <p>A subset of commenters shared workarounds: hidden text prompts for AI scanners, altering demographic markers, and strategic keyword stuffing. These reflect adaptive behaviors in response to perceived algorithmic gatekeeping.</p>
+            <h3>Gaming the System (12%)</h3>
+            <p>Shared workarounds: hidden text prompts for AI scanners, altering demographic markers, strategic keyword stuffing. Adaptive behaviors in response to perceived algorithmic gatekeeping.</p>
 
-            <h3>3.5 Ghost Jobs and Institutional Distrust</h3>
+            <h3>Ghost Jobs & Distrust (10%)</h3>
             <p>Recurring references to "ghost jobs" (posted positions with no intention to hire) and broader distrust of corporate hiring practices. Several commenters advocated for regulation.</p>
         </section>
 
         <section class="section">
-            <h2>4. Who Showed Up in the Comments</h2>
-            <p>Based on self-disclosed information, commenters fell into several overlapping groups. Rather than discrete categories, these represent different lenses through which people engaged with the content.</p>
-
-            <div class="demographic-grid">
-                <div class="demo-card">
-                    <h4>By Position Relative to Hiring</h4>
-                    <ul>
-                        <li><strong>Active job seekers</strong> — the majority; sharing application counts, timeline frustrations</li>
-                        <li><strong>Recently employed</strong> — reflecting on their own difficult searches</li>
-                        <li><strong>Recruiters &amp; HR</strong> — small but notable; some defensive, some agreeing</li>
-                        <li><strong>Hiring managers</strong> — rare; a few admitting the system is broken</li>
-                    </ul>
-                </div>
-                <div class="demo-card">
-                    <h4>By Career Stage</h4>
-                    <ul>
-                        <li><strong>Recent graduates</strong> — entry barriers, catch-22 of "need experience to get experience"</li>
-                        <li><strong>Mid-career (5-15 yrs)</strong> — overqualification filtering, being "too senior" for roles</li>
-                        <li><strong>Senior professionals</strong> — ageism concerns, skills discounted despite experience</li>
-                    </ul>
-                </div>
-                <div class="demo-card">
-                    <h4>By Industry</h4>
-                    <ul>
-                        <li><strong>Tech / Software</strong> — most vocal; senior devs unable to get callbacks</li>
-                        <li><strong>Corporate / Admin</strong> — project coordinators, operations roles</li>
-                        <li><strong>Former DEI professionals</strong> — field collapsed; forced into unrelated work</li>
-                        <li><strong>Creative / Marketing</strong> — AI concerns compounding job scarcity</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <h2>5. Representative Quotes</h2>
-            <p>The following comments were selected for clarity of expression and representativeness of broader themes.</p>
+            <h2>In Their Own Words</h2>
+            <p>Selected for clarity and representativeness of broader themes. All quotes are verbatim.</p>
 
             <div class="quote-grid">
                 <blockquote>
@@ -568,73 +741,79 @@
         </section>
 
         <section class="section">
-            <h2>6. Key Findings</h2>
-            <p>Six factors appear to explain the resonance of this content:</p>
+            <h2>Who Showed Up</h2>
+            <p>Based on self-disclosed information, commenters fell into several overlapping groups—different lenses through which people engaged with the content.</p>
 
-            <ul class="findings-list">
-                <li>
-                    <span class="finding-number">01</span>
-                    <div><strong>Validation of invisible struggle.</strong> Many commenters expressed relief that their difficulties were systemic rather than personal failings.</div>
-                </li>
-                <li>
-                    <span class="finding-number">02</span>
-                    <div><strong>Named the absurdity.</strong> The image of AI systems communicating with each other while humans suffer consequences resonated widely.</div>
-                </li>
-                <li>
-                    <span class="finding-number">03</span>
-                    <div><strong>Exposed hypocrisy.</strong> The contradiction of companies using AI while discouraging candidate AI use was a frequent point of criticism.</div>
-                </li>
-                <li>
-                    <span class="finding-number">04</span>
-                    <div><strong>Academic legitimacy.</strong> The presence of formal research backing felt experiences lent credibility and validation.</div>
-                </li>
-                <li>
-                    <span class="finding-number">05</span>
-                    <div><strong>Network privilege.</strong> Several commenters noted that "who you know" has become more important, disadvantaging those without professional connections.</div>
-                </li>
-                <li>
-                    <span class="finding-number">06</span>
-                    <div><strong>Gave voice to shame.</strong> Long-term unemployment often carries stigma; this content created space for public acknowledgment.</div>
-                </li>
-            </ul>
+            <div class="demographic-grid">
+                <div class="demo-card">
+                    <h4>By Hiring Position</h4>
+                    <ul>
+                        <li><strong>Active job seekers</strong> — the majority; sharing application counts, timeline frustrations</li>
+                        <li><strong>Recently employed</strong> — reflecting on their own difficult searches</li>
+                        <li><strong>Recruiters &amp; HR</strong> — small but notable; some defensive, some agreeing</li>
+                        <li><strong>Hiring managers</strong> — rare; a few admitting the system is broken</li>
+                    </ul>
+                </div>
+                <div class="demo-card">
+                    <h4>By Career Stage</h4>
+                    <ul>
+                        <li><strong>Recent graduates</strong> — entry barriers, "need experience to get experience"</li>
+                        <li><strong>Mid-career (5-15 yrs)</strong> — overqualification filtering, being "too senior"</li>
+                        <li><strong>Senior professionals</strong> — ageism concerns, skills discounted</li>
+                    </ul>
+                </div>
+                <div class="demo-card">
+                    <h4>By Industry</h4>
+                    <ul>
+                        <li><strong>Tech / Software</strong> — most vocal; senior devs unable to get callbacks</li>
+                        <li><strong>Corporate / Admin</strong> — project coordinators, operations roles</li>
+                        <li><strong>Former DEI pros</strong> — field collapsed; forced into unrelated work</li>
+                        <li><strong>Creative / Marketing</strong> — AI concerns compounding job scarcity</li>
+                    </ul>
+                </div>
+            </div>
         </section>
 
         <section class="section">
-            <h2>7. Methodology</h2>
+            <h2>Methodology</h2>
 
             <ol class="methodology-steps">
                 <li>
                     <strong>Data Collection</strong>
-                    <p>604 comments were extracted from the TikTok video using a comments scraper tool. Data was exported as CSV on January 12, 2026, capturing comment text, timestamps, usernames, and engagement metrics.</p>
+                    <p>604 comments extracted from the TikTok video using a comments scraper. Data exported as CSV on January 12, 2026, capturing comment text, timestamps, usernames, and engagement metrics.</p>
                 </li>
                 <li>
                     <strong>AI-Assisted Analysis</strong>
-                    <p>Comments were analyzed using Claude (Anthropic) to identify patterns, themes, and sentiment. The AI processed all comments, extracting key phrases, categorizing emotional tone, and flagging recurring topics.</p>
+                    <p>Comments analyzed using Claude (Anthropic) to identify patterns, themes, and sentiment. The AI processed all comments, extracting key phrases, categorizing tone, and flagging recurring topics.</p>
                 </li>
                 <li>
                     <strong>Sentiment Classification</strong>
-                    <p>Comments were categorized into four sentiment buckets: Frustrated/Angry, Validated/Relieved, Cynical/Resigned, and Hopeful. Percentages are approximate estimates based on pattern distribution.</p>
+                    <p>Four sentiment categories: Frustrated/Angry, Validated/Relieved, Cynical/Resigned, and Hopeful. Percentages are approximate estimates based on pattern distribution.</p>
                 </li>
                 <li>
                     <strong>Thematic Coding</strong>
-                    <p>Recurring topics were grouped into five major themes through qualitative analysis. Theme percentages represent approximate frequency; individual comments could address multiple themes.</p>
+                    <p>Five major themes identified through qualitative analysis. Individual comments could address multiple themes.</p>
                 </li>
                 <li>
                     <strong>Quote Selection</strong>
-                    <p>Representative quotes were selected based on engagement metrics, clarity of expression, and diversity of perspectives. All quotes are verbatim.</p>
+                    <p>Representative quotes selected based on engagement, clarity, and perspective diversity. All verbatim.</p>
                 </li>
             </ol>
 
             <div class="note-box">
-                <p><strong>Limitations:</strong> This is a qualitative analysis, not a rigorous quantitative study. Percentages are estimates based on pattern recognition. The goal is to surface themes and voices rather than produce statistically precise measurements. Self-selection bias is inherent in social media comment data. Additionally, the irony of using AI to analyze comments about AI's impact on hiring is acknowledged.</p>
+                <p><strong>Limitations:</strong> This is qualitative analysis, not a rigorous quantitative study. Percentages are estimates. Self-selection bias is inherent in social media data. And yes—the irony of using AI to analyze comments about AI's impact on hiring is acknowledged.</p>
             </div>
         </section>
-
-        <footer class="footer">
-            <p>Analysis of 604 comments from "How AI Broke Hiring" | @loganinthefuture</p>
-            <p style="margin-top: 8px;">January 2026</p>
-        </footer>
     </div>
+
+    <footer class="footer">
+        <p>Analysis by <a href="https://www.tiktok.com/@loganinthefuture" target="_blank">@loganinthefuture</a> with <a href="https://claude.ai/code" target="_blank">Claude Code</a></p>
+        <div class="footer-links">
+            <a href="https://www.tiktok.com/@loganinthefuture/video/7579827999948737823" target="_blank">Watch the Original Video</a> &nbsp;|&nbsp;
+            <a href="https://jesse-silbert.github.io/website/silbert_jmp.pdf" target="_blank">Read the Research Paper</a>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.8rem;">January 2026</p>
+    </footer>
 
     <script>
         // Sentiment Chart
@@ -645,7 +824,7 @@
                 labels: ['Frustrated/Angry', 'Validated/Relieved', 'Cynical/Resigned', 'Hopeful'],
                 datasets: [{
                     data: [45, 30, 15, 10],
-                    backgroundColor: ['#1a1a1a', '#555', '#888', '#bbb'],
+                    backgroundColor: ['#ff6b6b', '#4a4a4a', '#888', '#bbb'],
                     borderWidth: 0,
                     hoverOffset: 4
                 }]
@@ -653,7 +832,7 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                cutout: '55%',
+                cutout: '60%',
                 plugins: {
                     legend: {
                         display: false
